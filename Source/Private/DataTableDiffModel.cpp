@@ -74,6 +74,10 @@ namespace
 	FString PreviewValue(const FProperty* Property, const void* Value)
 	{
 		if (!Property || !Value) { return FString(); }
+		if (CastField<FSoftObjectProperty>(Property))
+		{
+			return DisplayValue(Property, Value);
+		}
 		if (const FObjectPropertyBase* Object = CastField<FObjectPropertyBase>(Property))
 		{
 			return GetNameSafe(Object->GetObjectPropertyValue(Value));
